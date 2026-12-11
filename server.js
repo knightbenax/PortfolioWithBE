@@ -1,6 +1,8 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
+const compression = require('compression');
+const helmet = require('helmet');
 const path = require('path');
 const config = require("./config/config.js")
 
@@ -15,6 +17,11 @@ const authRoutes = require('./server/routes/auth.route');
 const app = express();
 
 // Middleware setup
+app.use(compression());
+app.use(helmet({
+  contentSecurityPolicy: false,
+  crossOriginEmbedderPolicy: false
+}));
 app.use(cors({ origin: process.env.CLIENT_ORIGIN || true, credentials: true }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -35,6 +42,10 @@ mongoose.connect(MONGODB_URI, {
   process.exit(1);
 });
 
+app.get('/api/health', (req, res) => {
+  res.status(200).json({ status: 'ok', env: config.env });
+});
+
 app.use('/api/contacts', contactRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/educations', educationRoutes);
@@ -43,8 +54,15 @@ app.use('/api', authRoutes);
 
 // Serve the Vite production build from the same origin as the API.
 const clientBuildPath = path.join(__dirname, 'client', 'dist');
-app.use(express.static(clientBuildPath));
+app.use('/assets', express.static(path.join(clientBuildPath, 'assets'), {
+  maxAge: '1y',
+  immutable: true
+}));
+app.use(express.static(clientBuildPath, {
+  maxAge: '1d'
+}));
 app.get(/^\/(?!api(?:\/|$)).*/, (req, res, next) => {
+  res.set('Cache-Control', 'no-cache');
   res.sendFile(path.join(clientBuildPath, 'index.html'), (error) => {
     if (error) next(error);
   });

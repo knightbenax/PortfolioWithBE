@@ -5,7 +5,8 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   --ink: #151515;
-  --muted: #686862;
+  --muted: #585852;
+  --muted-strong: #5c5c55;
   --paper: #f5f3ee;
   --white: #fffefa;
   --line: #d8d5cc;
@@ -139,7 +140,7 @@ button {
 
 .eyebrow {
   margin: 0 0 20px;
-  color: #77776f;
+  color: var(--muted-strong);
   font-size: 11px;
   font-weight: 900;
   letter-spacing: .18em;
@@ -156,7 +157,7 @@ button {
 
 .hero h1 span {
   display: block;
-  color: #77776f;
+  color: #5c5c55;
 }
 
 .hero-copy {
@@ -309,7 +310,7 @@ button {
 
 .info-card span {
   font-size: 11px;
-  color: #8b8b84;
+  color: var(--muted-strong);
   font-weight: 900;
 }
 
@@ -488,7 +489,7 @@ button {
 
 .project-type {
   margin: 0 0 15px;
-  color: #808078;
+  color: var(--muted-strong);
   font-size: 11px;
   font-weight: 900;
   letter-spacing: .12em;
@@ -571,7 +572,7 @@ button {
 
 .timeline-date {
   margin: 0 0 10px;
-  color: #888880;
+  color: var(--muted-strong);
   font-size: 10px;
   font-weight: 900;
   letter-spacing: .15em;
@@ -615,7 +616,7 @@ button {
 }
 
 .service-number {
-  color: #898981;
+  color: var(--muted-strong);
   font-size: 11px;
   font-weight: 900;
 }
@@ -796,8 +797,55 @@ button {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  color: #77776f;
+  color: var(--muted-strong);
   font-size: 11px;
+}
+
+.spotify-facade {
+  width: 100%;
+  padding: 24px 28px;
+  border-radius: 18px;
+  background: var(--dark);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.spotify-facade-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start !important;
+  gap: 6px !important;
+}
+
+.spotify-facade-eyebrow {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.spotify-facade-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: white;
+}
+
+.spotify-facade-copy {
+  margin: 0;
+  color: #b6b6b0;
+  font-size: 13px;
+}
+
+.spotify-facade-button {
+  background: var(--accent);
+  color: var(--ink);
+  border-color: var(--accent);
 }
 
 .footer div {

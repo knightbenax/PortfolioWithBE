@@ -8,11 +8,14 @@
     "@babel/core": "^7.25.2",
     "@babel/preset-env": "^7.25.4",
     "babel-loader": "^9.2.1",
+    "cypress": "^16.5.1",
     "nodemon": "^3.1.7"
   },
   "scripts": {
     "dev": "npm --prefix client run dev",
     "build": "npm --prefix client run build",
+    "test": "npm --prefix client test",
+    "test:e2e": "cypress run",
     "start": "node server.js",
     "lint": "npm --prefix client run lint",
     "create-admin": "node server/scripts/create-admin.js"

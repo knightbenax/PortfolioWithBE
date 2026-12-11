@@ -10,6 +10,8 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+cypress/videos
+cypress/screenshots
 *.local
 .env
 .env.*
