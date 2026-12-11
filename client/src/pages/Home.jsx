@@ -53,11 +53,18 @@ export default function Home() {
           <p className="eyebrow">MISSION</p>
           <h2>Make technology feel useful, simple and human.</h2>
         </div>
-        <p>
-          I enjoy solving problems through software - from a first product idea
-          to the interface people actually use. My goal is to create products
-          that are practical, understandable and enjoyable to interact with.
-        </p>
+        <div>
+          <p>
+            I enjoy solving problems through software - from a first product idea
+            to the interface people actually use. My goal is to create products
+            that are practical, understandable and enjoyable to interact with.
+          </p>
+          <p className="mission-update">
+            Every project is built with automated unit and end-to-end testing,
+            continuous integration, and cloud deployment in mind so updates
+            reach users reliably.
+          </p>
+        </div>
       </section>
 
       <section className="home-cards section">

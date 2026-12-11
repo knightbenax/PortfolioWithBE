@@ -284,12 +284,17 @@ button {
   letter-spacing: -.05em;
 }
 
-.mission > p {
+.mission > p,
+.mission > div:last-child {
   align-self: end;
   margin: 0;
   max-width: 500px;
   color: var(--muted);
   line-height: 1.8;
+}
+
+.mission-update {
+  margin: 18px 0 0;
 }
 
 .home-cards {
